@@ -4,8 +4,6 @@ Freddie is a standalone bass amp simulator inspired by the Aguilar AG500. It run
 
 **[Releases](https://github.com/koalyptusoil/Freddie/releases)** · [User guide](GUIDE.md) · [Windows setup](WINDOWS.txt) · [Report a bug](https://github.com/koalyptusoil/Freddie/issues)
 
-Hear the same riff through three factory presets — [Studio Clean](examples/clean.wav?raw=true), [Deep Pocket](examples/deep.wav?raw=true) and [Grit & Growl](examples/growl.wav?raw=true).
-
 ![Freddie with Studio Clean selected, the F-500 amp head, a Studio 4×10 cabinet and four live patch slots](examples/panel.png)
 
 ## Get playing
