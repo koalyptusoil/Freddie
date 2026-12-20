@@ -24,7 +24,7 @@ The voltage reference is **1 V peak per full-scale sample at 0 dB input trim**. 
 
 ## Component variation
 
-The [rig profile](README.md#analog-settings) is fixed when the stream or WAV renderer starts. Seed zero runs nominal values. Other seeds select repeatable uniform variations by board and component number. Every patch sees the same physical rig. There is no audio-rate randomization. Selected resistors vary by ±5% or ±1% where specified in the model, capacitors by ±10%, the AG input transistor coefficients by ±15%, the matched Meowglass pair’s IDSS by ±20% and the BDI switch resistance by ±30%. The AG drawing specifies 5% resistors and 10% capacitors unless marked. Pedal tolerances and transistor spreads are assumptions. Some pot laws, paired resistors, divider ratios, bias and gain calibrations stay nominal.
+The [rig profile](GUIDE.md#analog-settings) is fixed when the stream or WAV renderer starts. Seed zero runs nominal values. Other seeds select repeatable uniform variations by board and component number. Every patch sees the same physical rig. There is no audio-rate randomization. Selected resistors vary by ±5% or ±1% where specified in the model, capacitors by ±10%, the AG input transistor coefficients by ±15%, the matched Meowglass pair’s IDSS by ±20% and the BDI switch resistance by ±30%. The AG drawing specifies 5% resistors and 10% capacitors unless marked. Pedal tolerances and transistor spreads are assumptions. Some pot laws, paired resistors, divider ratios, bias and gain calibrations stay nominal.
 
 The 24-seed test produced **0.47027–0.57906 V RMS** at TP1012 with the same 1 kHz stimulus and knob settings. This sensitivity check illustrates the assumed tolerances. Actual production spread is unknown.
 
