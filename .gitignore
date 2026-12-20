@@ -1,0 +1,55 @@
+# .NET builds, restore caches, tests and local distributions
+[Bb]in/
+[Oo]bj/
+/dist/
+/tmp/
+/artifacts/
+/packages/
+.nuget/packages/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.xml
+*.binlog
+*.nupkg
+*.snupkg
+
+# Editors and workstation files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+
+# Local settings, secrets and signing material
+.env
+.env.*
+!.env.example
+.envrc
+secrets.json
+appsettings.Local.json
+*.pfx
+*.p12
+*.key
+*.pem
+*.snk
+
+# Private reference material and optional third-party cabinet packs
+/Cabinet sources/
+/aguilar-IRs/
+/Freddie.App/IRs/Bass Cabinets/Ampeg/
+/Freddie.App/IRs/Bass Cabinets/Shift Line/
+/Freddie.App/IRs/Bass Cabinets/Science/
+/Freddie.App/IRs/Bass Cabinets/Cabinet comparison.flac
+/preamp schematic.pdf
+/behringer bdi-21.pdf
+/darkglass.png
+/reference image for ui.jpeg

@@ -1,0 +1,25 @@
+Studio reflections — RSoANU: RIR Dataset
+Grace Chesworth, Amy Bastine and Thushara Abhayapala, 2024.
+https://zenodo.org/records/10720345
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted by Freddie from RSoANU_RIRs_Bformat_RodeNTSF1.zip, Felt_Source1
+and Wood_Source1, WAV Files/RIR_S1_R04x04y.wav. First channel, 48 kHz.
+Removed direct sound, faded in samples 224–271, kept the first 110 ms
+with a 20 ms fade out, normalized to unit energy and saved as mono PCM24.
+These are two wall treatments of the same recording studio.
+
+Modeled cabinets — IR: Darwin's Cat, darwinscat.com
+https://darwinscat.com/felitronics/ir/bass-cab-free-irs
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Freddie uses the Typical 6x10, 2x15, 8x10, 4x10 and 1x15 IRs as voiced
+starting points. It modifies the spectrum, phase and mix at
+run time. The adapted files and license are in IRs/Bass Cabinets.
+
+Optional measured cabinets — Science Amplification
+https://www.scienceamps.com/irs.html
+The measured mode loads the local 6x10 and 2x15 WAVs from the IR
+library. No Science files are included in this folder or covered by
+the Creative Commons licenses above.

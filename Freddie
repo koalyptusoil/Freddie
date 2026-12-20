@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")" && pwd)"
+if [[ ! -x "$root/dist/linux-x64/Freddie" ]]; then
+    "$root/publish.sh"
+fi
+exec "$root/dist/linux-x64/Freddie" "$@"

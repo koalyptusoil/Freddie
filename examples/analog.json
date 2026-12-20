@@ -1,0 +1,16 @@
+{
+  "Audio": {
+    "Oversampling": 0,
+    "Analog": {
+      "AmpRail": 16.5,
+      "BdiSupply": 9,
+      "BsebbySupply": 7.8,
+      "ToleranceSeed": 42
+    }
+  },
+  "Sound": {
+    "Bdi": true,
+    "Di": "MeowglassBsebby",
+    "Master": -6
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "Input": 0,
+  "Output": -6,
+  "Gate": true,
+  "Threshold": -57,
+  "Hold": 55,
+  "Release": 145,
+  "Comp": true,
+  "KneeCenter": -20,
+  "Ratio": 4,
+  "Attack": 15,
+  "Recovery": 120,
+  "Makeup": 3,
+  "Drive": false,
+  "Dirt": 18,
+  "Tone": 3800,
+  "Blend": 0.45,
+  "Amp": true,
+  "Gain": 3,
+  "Bass": 0,
+  "LoMid": 0,
+  "HiMid": 0,
+  "Treble": 0,
+  "Bright": false,
+  "Deep": false,
+  "Master": -3,
+  "Cab": true,
+  "Mix": 1,
+  "Bdi": true,
+  "BdiDrive": 0.68,
+  "BdiPresence": 0.4,
+  "BdiBlend": 0.65,
+  "BdiLevel": 0.47,
+  "BdiBass": 0.58,
+  "BdiTreble": 0.46,
+  "Eq": {
+    "Enabled": false,
+    "Trim": 0,
+    "Band1": {
+      "Hz": 32,
+      "Q": 0.707,
+      "Gain": 0,
+      "Shape": "LowCut",
+      "Enabled": false
+    },
+    "Band2": {
+      "Hz": 80,
+      "Q": 1,
+      "Gain": 0,
+      "Shape": "Peak",
+      "Enabled": true
+    },
+    "Band3": {
+      "Hz": 180,
+      "Q": 1,
+      "Gain": 0,
+      "Shape": "Peak",
+      "Enabled": true
+    },
+    "Band4": {
+      "Hz": 400,
+      "Q": 1,
+      "Gain": 0,
+      "Shape": "Peak",
+      "Enabled": true
+    },
+    "Band5": {
+      "Hz": 900,
+      "Q": 1,
+      "Gain": 0,
+      "Shape": "Peak",
+      "Enabled": true
+    },
+    "Band6": {
+      "Hz": 2000,
+      "Q": 1,
+      "Gain": 0,
+      "Shape": "Peak",
+      "Enabled": true
+    },
+    "Band7": {
+      "Hz": 5000,
+      "Q": 1,
+      "Gain": 0,
+      "Shape": "Peak",
+      "Enabled": true
+    },
+    "Band8": {
+      "Hz": 11000,
+      "Q": 0.707,
+      "Gain": 0,
+      "Shape": "HighCut",
+      "Enabled": false
+    }
+  },
+  "Di": "Bdi21",
+  "Bsebby": {
+    "Drive": 0.5,
+    "Level": 0.5,
+    "Blend": 0.55,
+    "Bass": 0.5,
+    "LowMid": 0.5,
+    "HighMid": 0.5,
+    "Treble": 0.5,
+    "Grunt": "Flat",
+    "Attack": "Flat",
+    "LowMidHz": 500,
+    "HighMidHz": 1500
+  }
+}

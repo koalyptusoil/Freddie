@@ -1,0 +1,17 @@
+{
+  "Sound": {
+    "Designer": {
+      "Enabled": true,
+      "Box": "Kappalite",
+      "A": { "Mic": "RE20", "Position": 0.25, "DistanceCm": 2.54, "Angle": 0 },
+      "B": { "Mic": "SM57", "Position": -0.55, "DistanceCm": 8, "Angle": 15 },
+      "Dual": true,
+      "Blend": 0.3,
+      "Align": true,
+      "Port": 0.12,
+      "Wall": "Wood",
+      "Room": 0.18,
+      "Dynamics": 0.25
+    }
+  }
+}

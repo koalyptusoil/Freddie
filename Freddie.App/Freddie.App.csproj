@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Freddie</AssemblyName>
+    <ApplicationIcon>Icons/Freddie.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Freddie.Audio/Freddie.Audio.csproj" />
+    <ProjectReference Include="../Freddie.Localization/Freddie.Localization.csproj" />
+    <InternalsVisibleTo Include="Freddie.UiTests" />
+    <EmbeddedResource Include="Presets/Factory/*.json" LogicalName="Freddie.Presets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Icons/Freddie.png" LogicalName="Freddie.png" />
+    <AvaloniaResource Include="Fonts/*.ttf" />
+    <Content Include="Font-Licenses/*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+  </ItemGroup>
+  <PropertyGroup>
+    <AudioRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</AudioRid>
+    <AudioRid Condition="'$(AudioRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</AudioRid>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="IRs/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="DesignerRooms/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../Freddie.Audio/native/libportaudio64bit-asio.dll" Condition="'$(AudioRid)' == 'win-x64'" Link="portaudio.dll" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../Freddie.Audio/native/libportaudioarm64-asio.dll" Condition="'$(AudioRid)' == 'win-arm64'" Link="portaudio.dll" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../Freddie.Audio/native/libportaudio.dylib" Condition="$(AudioRid.StartsWith('osx-'))" Link="libportaudio.dylib" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../Freddie.Audio/native/PortAudio-LICENSE.txt" Condition="!$(AudioRid.StartsWith('linux-'))" Link="PortAudio-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

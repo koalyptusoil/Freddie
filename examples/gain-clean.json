@@ -1,0 +1,10 @@
+{
+  "Input": 0,
+  "Output": 0,
+  "Gain": 9,
+  "Master": -12,
+  "Gate": false,
+  "Comp": false,
+  "Drive": false,
+  "Bdi": false
+}

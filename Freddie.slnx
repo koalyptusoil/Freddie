@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Freddie.App/Freddie.App.csproj" />
+  <Project Path="Freddie.Audio/Freddie.Audio.csproj" />
+  <Project Path="Freddie.Dsp/Freddie.Dsp.csproj" />
+  <Project Path="Freddie.Localization/Freddie.Localization.csproj" />
+  <Project Path="Freddie.Tests/Freddie.Tests.csproj" />
+  <Project Path="Freddie.UiTests/Freddie.UiTests.csproj" />
+</Solution>

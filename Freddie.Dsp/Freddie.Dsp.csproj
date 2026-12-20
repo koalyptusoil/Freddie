@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="../Freddie.Localization/Freddie.Localization.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Freddie.Tests" /></ItemGroup>
+</Project>

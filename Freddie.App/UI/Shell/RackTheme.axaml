@@ -1,0 +1,143 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Freddie.App.RackTheme">
+  <Styles.Resources>
+    <LinearGradientBrush x:Key="Steel" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#424547"/>
+      <GradientStop Offset="0.08" Color="#333537"/>
+      <GradientStop Offset="1" Color="#1C1E1F"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BlackKey" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#515253"/>
+      <GradientStop Offset="0.06" Color="#434647"/>
+      <GradientStop Offset="0.56" Color="#252729"/>
+      <GradientStop Offset="0.89" Color="#303233"/>
+      <GradientStop Offset="0.94" Color="#151617"/>
+      <GradientStop Offset="1" Color="#09090A"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IvoryKey" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#FFFCF3"/>
+      <GradientStop Offset="0.68" Color="#DBD8CD"/>
+      <GradientStop Offset="0.88" Color="#E9E6DD"/>
+      <GradientStop Offset="0.93" Color="#A6A49A"/>
+      <GradientStop Offset="1" Color="#666357"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DisplayGlass" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#070A0C"/>
+      <GradientStop Offset="0.48" Color="#172124"/>
+      <GradientStop Offset="1" Color="#0B1113"/>
+    </LinearGradientBrush>
+  </Styles.Resources>
+
+  <!-- Keep Avalonia's menu semantics, including keyboard navigation and submenus. -->
+  <Style Selector="ContextMenu">
+    <Setter Property="Background" Value="{StaticResource Steel}"/>
+    <Setter Property="BorderBrush" Value="#656668"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="5"/>
+    <Setter Property="Padding" Value="5"/>
+  </Style>
+  <Style Selector="MenuItem">
+    <Setter Property="Foreground" Value="#F5EFDA"/>
+    <Setter Property="Background" Value="{StaticResource BlackKey}"/>
+    <Setter Property="CornerRadius" Value="3"/>
+    <Setter Property="Margin" Value="1"/>
+    <Setter Property="BorderBrush" Value="#0A0B0B"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="MinHeight" Value="32"/>
+  </Style>
+  <Style Selector="MenuItem:selected, MenuItem:pointerover">
+    <Setter Property="BorderBrush" Value="#FFBC62"/>
+    <Setter Property="Foreground" Value="#FFD28F"/>
+    <Setter Property="Background" Value="#1A2022"/>
+  </Style>
+  <Style Selector="MenuItem:disabled">
+    <Setter Property="Background" Value="{StaticResource DisplayGlass}"/>
+    <Setter Property="Foreground" Value="#ABC2C3"/>
+  </Style>
+  <Style Selector="ContextMenu.selector">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="3"/>
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{StaticResource Steel}" BorderBrush="#666767" BorderThickness="1"
+                CornerRadius="6" Padding="6" BoxShadow="0 5 10 0 #AF000000">
+          <Border Background="#090B0C" Padding="3" CornerRadius="4">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+          </Border>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="MenuItem.switch">
+    <Setter Property="Height" Value="41"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                CornerRadius="4" Padding="9,0,9,3">
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border Background="#080808" Width="14" Height="14" CornerRadius="7" VerticalAlignment="Center">
+              <Border Name="Light" Margin="2" Background="#43352B" CornerRadius="5">
+                <Ellipse Margin="2,1,5,6" Fill="#EAEAE0"/>
+              </Border>
+            </Border>
+            <ContentPresenter Content="{TemplateBinding Header}" VerticalAlignment="Center"
+                              FontWeight="Bold" FontSize="14" Foreground="{TemplateBinding Foreground}"/>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="MenuItem.engaged">
+    <Setter Property="Background" Value="{StaticResource DisplayGlass}"/>
+    <Setter Property="Foreground" Value="#FFCB83"/>
+  </Style>
+  <Style Selector="MenuItem.engaged /template/ Border#Light">
+    <Setter Property="Background" Value="#FFBC62"/>
+    <Setter Property="BoxShadow" Value="0 0 10 1 #EFFF8D28"/>
+  </Style>
+
+  <Style Selector="Window.console">
+    <Setter Property="Background" Value="{StaticResource Steel}"/>
+    <Setter Property="Foreground" Value="#EEEAE1"/>
+  </Style>
+  <Style Selector="Window.console Border.caption">
+    <Setter Property="Background" Value="{StaticResource DisplayGlass}"/>
+    <Setter Property="BorderBrush" Value="#0B0C0D"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="Padding" Value="13,8"/>
+    <Setter Property="BoxShadow" Value="0 1 0 0 #757777"/>
+  </Style>
+  <Style Selector="Window.console Border.caption TextBlock">
+    <Setter Property="Foreground" Value="#A4E4EE"/>
+  </Style>
+  <Style Selector="Window.console ComboBox:disabled /template/ Border">
+    <Setter Property="Background" Value="{StaticResource DisplayGlass}"/>
+  </Style>
+  <Style Selector="Window.console Button, Window.console ComboBox">
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Background" Value="{StaticResource BlackKey}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#101113"/>
+  </Style>
+  <Style Selector="Window.console TextBox">
+    <Setter Property="Background" Value="{StaticResource DisplayGlass}"/>
+    <Setter Property="Foreground" Value="#9CDAE6"/>
+    <Setter Property="BorderBrush" Value="#060809"/>
+  </Style>
+  <Style Selector="Window.console Button.primary">
+    <Setter Property="Background" Value="{StaticResource IvoryKey}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="#17191B"/>
+  </Style>
+  <Style Selector="Window.console Button:pointerover /template/ ContentPresenter">
+    <Setter Property="BorderBrush" Value="#FFC572"/>
+    <Setter Property="Foreground" Value="#FFE1A7"/>
+    <Setter Property="Background" Value="{StaticResource DisplayGlass}"/>
+  </Style>
+</Styles>

@@ -1,0 +1,36 @@
+Freddie • Bass amplifier
+
+Extract the entire ZIP before opening Freddie. Keep all the files together.
+The desktop app includes its .NET runtime.
+
+Windows
+Open Freddie.exe. See WINDOWS.txt for ASIO and WASAPI settings.
+
+macOS
+Move Freddie.app to Applications. Choose the arm64 build for Apple Silicon
+or x64 for Intel. The app is unsigned and has not been notarized.
+
+Linux x64
+Run ./Freddie from the extracted folder. Live input needs a JACK-compatible
+audio server and libjack.so.0. Run ./install-desktop.sh if you want an
+app menu entry. Do this after moving the folder to its final location.
+
+First session
+1. Start with low monitor volume. Select the instrument input and outputs.
+2. Click Start. Use Settings to change the interface or buffer size.
+3. Click the preset name to choose a sound. Press T to tune and T again
+   to return. The tuner mutes the output by default.
+
+Freddie saves presets in Documents/Freddie Data/Presets. The preset menu
+can restore individual factory sounds. Keep a copy of any edits you want
+to save before resetting a sound.
+
+Manual and issue tracker
+https://github.com/koalyptusoil/Freddie
+https://github.com/koalyptusoil/Freddie/issues
+
+Cabinet IRs by Darwin's Cat, darwinscat.com, adapted under CC BY 4.0.
+Studio reflections adapted from the RSoANU recordings by Grace Chesworth,
+Amy Bastine and Thushara Abhayapala under CC BY 4.0.
+See IRs/Bass Cabinets, DesignerRooms/CREDITS.txt and Font-Licenses for
+credits and notices. Windows and macOS also include PortAudio-LICENSE.txt.

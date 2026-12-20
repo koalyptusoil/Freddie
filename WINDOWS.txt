@@ -1,0 +1,138 @@
+Freddie for Windows
+
+Extract the whole ZIP to a folder and run Freddie.exe. Keep portaudio.dll,
+PortAudio-LICENSE.txt, Font-Licenses, Locales, IRs and DesignerRooms beside the app.
+This is an unsigned, self-contained build.
+
+First session
+
+1. Plug your bass into your interface and select its instrument input.
+   Start with low headphone volume. Turn off direct monitoring on the
+   interface if you hear the dry bass doubled with Freddie.
+2. In Audio settings, choose Windows Audio (WASAPI), Shared and Lowest available.
+   Pick your bass input and the left and right outputs on your interface.
+   Use the same device for both directions whenever possible.
+3. Select the sample rate used by Windows Sound for both devices. If the
+   rates differ, match the input and output formats in Windows Sound first.
+4. Click Start. Shared mode lets you play along with music in other apps.
+   If you hear clicks, try the next larger buffer size in Settings. The
+   footer shows the observed callback size. Settings shows the active mode
+   and the combined input and output latency reported by the driver.
+5. For exclusive access, stop other audio apps and choose Exclusive.
+   Windows and your device must allow it. Stop releases the interface.
+   If a dedicated ASIO driver appears, you can try that too.
+
+Freddie starts audio automatically when your saved input and outputs are
+available. Otherwise it opens Audio settings. Cancel leaves audio stopped.
+Stop releases the interface and Start reuses the selected channels.
+
+First-generation Surface Pro and other older PCs
+
+Use the win-x64 ZIP on an Intel Surface Pro. For a first live session try
+48 kHz, 256 frames, Auto oversampling and Auto patch processing. Set the
+sample rate to match your interface. Try 128 frames if playback is clean.
+A larger buffer gives the driver more scheduling time without changing
+the oversampling factor. Keep only the live slots you need for the set.
+Each stored slot runs a full signal chain so it can start on the next block.
+
+Double-click Check-performance.cmd to measure the mixer without a driver.
+It tests 128 frames at 48 kHz on a single thread. For 256 frames, open a
+Command Prompt in this folder and run
+
+    Freddie.exe --benchmark 256 | more
+
+At P99, 99% of renders finish within the displayed percentage of the
+buffer period. Leave room below 100%. The last row keeps four other
+chains warm and switches patches. Auto may distribute those chains
+across cores during live use.
+Also check the actual buffer size and late counts in Freddie while playing.
+Drivers, other apps and heat can affect the result.
+
+Controls
+
+Choose a tab or press T for Tuner, S for Stompboxes, A for Amp/Cab or E
+for Post. Press T again to leave the tuner and restore monitoring. Click
+the metal footswitches to toggle pedals. Use the gears for detailed gate,
+compressor and drive settings.
+
+The pedals run from left to right through Noise gate, DI, Compressor and
+Drive. Click the DI pedal name to switch between BDI-21 and Meowglass
+Bsebby. B toggles the selected pedal. Each model keeps its own settings.
+Try the Meowglass Bsebby factory preset to start with the pedal on.
+If a quiet note gets cut off on an older preset, lower the gate threshold.
+
+The tuner defaults to Chromatic. Pluck one string and use the middle
+LED row. Green means within +/-10 cents. Click the tuning name to choose
+a polyphonic tuning, then pluck one string or strum. Single plucks follow
+the closest string. Click a row to lock that target for large adjustments.
+Click it again to release. Click + beside the tuning name to create one.
+Set 4, 5 or 6 notes from low to high and click Save
+tuning. Choose Edit current tuning in the dropdown to rename, change or
+delete a custom tuning.
+
+Drag knobs up or down or use the scroll wheel. Volume sets the amp level
+and Output controls the final level. Open Settings beside Start/Stop
+or use the input jack on the amp.
+
+Right-click a knob or the post EQ output fader and choose Learn MIDI CC.
+Select your controller and move a knob or expression pedal. The next
+movement adjusts the sound. Right-click again to edit the range, reverse
+the direction, enable Pickup to avoid jumps or remove the assignment.
+Freddie saves one MIDI input and its assignments across patches. Use
+Refresh after reconnecting a device. Use absolute 7-bit CC controls.
+
+Oversampling in Settings defaults to Auto (4x at 44.1 or 48 kHz, 2x at
+88.2 or 96 kHz and 1x at 176.4 or 192 kHz). Try 2x if the CPU is busy
+at 48 kHz. Changing the setting during playback restarts the stream.
+
+Patch processing defaults to Auto. With multiple slots filled, Freddie
+can keep silent patches ready on up to four extra threads. Choose
+Multicore to try it with one stored patch, or Single thread to compare.
+Open Settings while playing to check callback time and late jobs. If
+patch recalls are deferred, increase the buffer or clear unused slots.
+
+Short accents
+
+Choose Studio Clean and press Ctrl+1. Select Grit & Growl and press Ctrl+2.
+Press 1 to return to clean. Hold Space for drive and release it to switch
+back. Press 1 through 4 to recall a slot, or hold Shift with its number
+for a temporary switch. Clear unused slots to reduce CPU load.
+
+Cab Designer
+
+Choose Amp/Cab > Designer. Pick a cabinet on the left and a microphone on
+the right. The right panel looks down on the cabinet. Drag the microphone
+sideways across the white speaker marks or down to move away from the grille.
+The gear opens angle, blend, port, dynamics and studio room controls.
+Amp returns to the amp face with your design active. IR Loader restores
+the previous WAV. Designs save with presets and live patches.
+
+On Amp/Cab, click the cabinet name to open the IR dropdown. Factory shows
+WAVs installed in IRs\Factory beside Freddie.exe. Bass Cabinets contains
+the bundled packs. The arrows step through installed IRs, personal WAVs
+in the same folder, or cabinet models when Designer is active. Choose
+Load IR to browse other locations. Keep the IRs folder with its cabinet
+credits and notices beside Freddie.exe.
+
+Save preset starts in Documents\Freddie Data\Presets. Choose Show preset
+folder to edit the JSON files. Select a sound again to hear your changes.
+Use Reset preset to restore a single factory sound.
+Settings stay in Documents\Freddie Data. Add your own WAVs under IRs\User
+there. They appear under IRs > User in the preset menu.
+To keep an existing library, rename Documents\Freddie Presets to
+Freddie Data before first launch. If both folders exist, copy files manually.
+
+The preamp and both DI models now respond to supply voltage and input
+level. Older presets can sound different, especially at high drive.
+For an optional repeatable set of component tolerances, close Freddie
+and set Audio.Analog.ToleranceSeed in settings.json to a nonzero integer.
+Set it back to 0 to use the nominal parts. This affects all patches.
+
+Language files
+
+Freddie ships with English in Locales\en.json. Add a UTF-8 JSON file
+for your Windows display language, such as Locales\fr.json, and restart
+Freddie. Include just the keys you want to translate. Keep placeholders
+such as {0} and {0:0.00} intact. Missing translations use English.
+To test a language in PowerShell, set $env:FREDDIE_LOCALE = "fr-CA"
+and then run .\Freddie.exe in that window.
